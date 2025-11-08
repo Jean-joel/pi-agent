@@ -1,0 +1,30 @@
+device_id: "pi-parc-01"
+camera_index: 0
+frame_width: 1280
+frame_height: 720
+frame_skip: 2  # processe 1 frame tous les N
+
+mqtt:
+  host: "mqtt.example.com"
+  port: 1883
+  topic_prefix: "detections"
+  username: "device_user"
+  password: "device_password"
+
+minio:
+  presign_endpoint: "https://api.example.com/presign" # endpoint backend qui renvoie presigned URL S3
+  bucket: "detections"
+
+backend:
+  ingest_api: "https://api.example.com/ingest" # optionnel si tu veux POST au serveur
+
+buffer_db: "./detections_queue.db"
+upload_attempts: 5
+upload_retry_seconds: 10
+
+dedup_window_seconds: 60
+heartbeat_interval_seconds: 30
+
+ocr:
+  use_tesseract: true
+  tesseract_cmd: "/usr/bin/tesseract"

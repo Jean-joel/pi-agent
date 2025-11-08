@@ -1,0 +1,16 @@
+
+[Unit]
+Description=Raspberry Pi Edge Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/pi-edge-agent
+ExecStart=/usr/bin/python3 /home/pi/pi-edge-agent/raspi_agent.py
+Restart=always
+RestartSec=5
+Environment=PI_AGENT_CONFIG=/home/pi/pi-edge-agent/config_example.yaml
+
+[Install]
+WantedBy=multi-user.target
